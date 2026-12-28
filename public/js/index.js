@@ -88,7 +88,7 @@ return email_check.toLowerCase()
 
 accounts = [];
 while (true) {
-    user_Choice_Option = +prompt("Chose an Option Between Those :  [ 1 = Create account ] Or  [ 2 = Log In ] ");
+    user_Choice_Option = +prompt("Chose an Option Between Those :  [ 1 = Create account ] Or  [ 2 = Log In ] or [ 0 = Exit ] ");
   console.log("=======Welcome To Your Bank========");
   if (user_Choice_Option == 0) {
     console.log("Goodbye!");
@@ -113,7 +113,7 @@ else if (user_Choice_Option == 2) {
     let current_account = accounts.find(account => account.email == login_email && account.password == login_password)
     if (current_account) {
         while(true){
-            user_Choice_Task = +prompt("Chose an Option Between Those :[ 1 = Deposit Money] Or [ 2 = Withdraw] Or [ 3 = Check Balance] Or [ 4 = Transaction History] Or [ 5 = List All Account] Or [0 = Exit] ")
+            user_Choice_Task = +prompt("Chose an Option Between Those :[ 1 = Deposit Money] Or [ 2 = Withdraw] Or [ 3 = Check Balance] Or [ 4 = Transaction History]  Or [0 = Exit] ")
             if (user_Choice_Task == 0) {
                 console.log("GoodBy!");
                 break
@@ -130,9 +130,10 @@ else if (user_Choice_Option == 2) {
                 console.log(current_account.get_balance())
             }
             else if (user_Choice_Task == 4){
-                BankAccount.get_info_about_owner()
+                current_account.get_info_about_owner()
                 
             }
+                
         }
     } else {
         console.log("Wrong email or password")
