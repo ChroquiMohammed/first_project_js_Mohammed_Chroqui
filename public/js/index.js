@@ -1,8 +1,9 @@
 class BankAccount {
-  constructor(owner, password, balance) {
+  constructor(owner, password, email , balance) {
     this.owner = owner;
-    this.balance = balance;
     this.password = password;
+    this.email = email
+    this.balance = balance;
     this.transaction = [];
   }
   deposit(amount) {
@@ -27,16 +28,16 @@ class BankAccount {
   }
 
 
-  check_name(name_check) {
-    name_check = prompt("Enter Ur Name : ");
+    static check_name(name_check) {
     let check_size = name_check.replaceAll(" ", "")
     while(check_size.length < 5){
         name_check = prompt("You Should Enter a name contain 5 caracters or equal")
+        check_size = name_check.replaceAll(" ","")
     }
     let check_capitalize = name_check.trim() 
     check_capitalize = check_capitalize.charAt(0).toUpperCase() + check_capitalize.slice(1).toLowerCase();
     check_capitalize = check_capitalize.split("");
-    for (i = 1; i < check_capitalize.length; i++) {
+    for ( let  i = 1; i < check_capitalize.length; i++) {
       if (check_capitalize[i] == " ") {
         check_capitalize[i + 1] = check_capitalize[i + 1].toUpperCase()
         i++;
@@ -45,8 +46,11 @@ class BankAccount {
       }
     }
      name_check = check_capitalize.join("");
-     return name_check
+     console.log(name_check);
+     
   }
+
+
 
   get_balance() {
     return this.balance;
@@ -60,28 +64,27 @@ class BankAccount {
 }
 
 accounts = [];
-user_Choice_Option = +prompt("Chose an Option Between Those :  [ 1 = Create account ] Or  [ 2 = Deposit Money] Or [ 3 = Withdraw] Or  [ 4 = Check Balance] Or [ 5 = Transaction History] Or [ 6 = List All Account] Or [0 = Exit] ");
 while (true) {
+    user_Choice_Option = +prompt("Chose an Option Between Those :  [ 1 = Create account ] Or  [ 2 = Deposit Money] Or [ 3 = Withdraw] Or  [ 4 = Check Balance] Or [ 5 = Transaction History] Or [ 6 = List All Account] Or [0 = Exit] ");
   console.log("=======Welcome To Your Bank========");
   if (user_Choice_Option == 0) {
     console.log("Goodbye!");
     break;
   } else if (user_Choice_Option == 1) {
-
-
     nom = prompt("Enter Ur Name :")
     BankAccount.check_name(nom)
-    console.log(nom)
+    age = +prompt("Enter Ur Age :")
 
 
 
 
 
 
-    password = prompt( "Enter An Password should coutain only letters in 5 caracters or more" );
-    balance = prompt("Enter Ur Balance : ");
-    account = new BankAccount(nom, password, balance);
-    accounts.push(account);
+
+    // password = prompt( "Enter An Password should coutain only letters in 5 caracters or more" );
+    // balance = prompt("Enter Ur Balance : ");
+    // account = new BankAccount(nom, password, balance);
+    // accounts.push(account);
 
 
   } else if (user_Choice_Option == 2) {
