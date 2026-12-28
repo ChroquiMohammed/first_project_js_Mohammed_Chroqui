@@ -1,6 +1,6 @@
 class BankAccount {
-  constructor(owner, password, email , balance) {
-    this.owner = owner;
+  constructor(nom, password, email , balance) {
+    this.nom = nom;
     this.password = password;
     this.email = email
     this.balance = balance;
@@ -15,8 +15,6 @@ class BankAccount {
       console.log("Invalid Operation");
     }
   }
-
-
   withdraw(amount) {
     if (this.balance >= amount) {
       this.balance -= amount;
@@ -26,8 +24,6 @@ class BankAccount {
       console.log("Invalid Opération");
     }
   }
-
-
     static check_name(name_check) {
     let check_size = name_check.replaceAll(" ", "")
     while(check_size.length < 5){
@@ -49,6 +45,20 @@ class BankAccount {
      console.log(name_check);
      
   }
+    static check_age(age_check){
+    age_check = age_check.trim()
+    while (age_check == "" || age_check.length != 2 || !/^[0-9]+$/.test(age_check)) {
+    age_check = prompt("Enter age with 2 numbers").trim()
+    return Number(age_check)
+}
+  }
+    static check_password(password_check){
+    while (password_check.includes(" ") || password_check.length < 7 || !/[@#\-+*\/]/.test(password_check) || /[^A-Za-z0-9@#\-+*\/]/.test(password_check)) {
+    password_check = prompt("Enter password")
+    return password_check
+}
+  }
+
 
 
 
@@ -74,21 +84,20 @@ while (true) {
     nom = prompt("Enter Ur Name :")
     BankAccount.check_name(nom)
     age = +prompt("Enter Ur Age :")
+    BankAccount.check_age(age)
+    password = prompt("Enter An Password :")
+    BankAccount.check_password(password)
+    balance = prompt("Enter Ur Balance : ");
+    account = new BankAccount(nom, password, email , balance);
+    accounts.push(account);
 
-
-
-
-
-
-
-    // password = prompt( "Enter An Password should coutain only letters in 5 caracters or more" );
-    // balance = prompt("Enter Ur Balance : ");
-    // account = new BankAccount(nom, password, balance);
-    // accounts.push(account);
 
 
   } else if (user_Choice_Option == 2) {
 
   }
 }
+
+
+
 
