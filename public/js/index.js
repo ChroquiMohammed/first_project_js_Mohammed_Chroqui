@@ -20,7 +20,7 @@ class BankAccount {
     if (this.balance >= amount) {
       this.balance -= amount;
       this.transaction.push("Withdraw " + amount);
-      Console.log("Withdraw " + amount + " New Balance " + this.balance);
+      console.log("Withdraw " + amount + " New Balance " + this.balance);
     } else {
       console.log("Invalid Opération");
     }
@@ -78,7 +78,9 @@ return email_check.toLowerCase()
     for (i = 0; i > transaction.length; i++) console.log(transaction[i]);
   }
   get_info_about_owner() {
-    console.log("Owner :" + this.owner + " , Balance : " + this.balance);
+    for ( i = 0 ; i < accounts.length ; i++){
+        console.log("Owner :" + this.owner + " , Balance : " + this.balance);
+    }     
   }
 
 
@@ -86,7 +88,7 @@ return email_check.toLowerCase()
 
 accounts = [];
 while (true) {
-    user_Choice_Option = +prompt("Chose an Option Between Those :  [ 1 = Create account ] Or  [ 2 = Log In ] Or [ 3 = Withdraw] Or  [ 4 = Check Balance] Or [ 5 = Transaction History] Or [ 6 = List All Account] Or [0 = Exit] ");
+    user_Choice_Option = +prompt("Chose an Option Between Those :  [ 1 = Create account ] Or  [ 2 = Log In ] ");
   console.log("=======Welcome To Your Bank========");
   if (user_Choice_Option == 0) {
     console.log("Goodbye!");
@@ -100,16 +102,42 @@ while (true) {
     email = BankAccount.check_email(email)
     password = prompt("Enter An Password :")
     password =BankAccount.check_password(password)
-    balance = prompt("Enter Ur Balance : ");
+    balance = +prompt("Enter Ur Balance : ");
     account = new BankAccount(nom, age, password, email , balance);
     accounts.push(account);
 
 }
 else if (user_Choice_Option == 2) {
-
+    let login_email = prompt("Email")
+    let login_password = prompt("Password")
+    let current_account = accounts.find(account => account.email == login_email && account.password == login_password)
+    if (current_account) {
+        while(true){
+            user_Choice_Task = +prompt("Chose an Option Between Those :[ 1 = Deposit Money] Or [ 2 = Withdraw] Or [ 3 = Check Balance] Or [ 4 = Transaction History] Or [ 5 = List All Account] Or [0 = Exit] ")
+            if (user_Choice_Task == 0) {
+                console.log("GoodBy!");
+                break
+            }
+            else if (user_Choice_Task == 1){
+                amount = +prompt("Enter an amount For deposit it in Your Account")
+                current_account.deposit(amount)
+            }
+            else if (user_Choice_Task == 2){
+                withdraw = +prompt("Enter an amount for withdraw it from Your Account")
+                current_account.withdraw(amount)
+            }
+            else if (user_Choice_Task == 3){
+                console.log(current_account.get_balance())
+            }
+            else if (user_Choice_Task == 4){
+                BankAccount.get_info_about_owner()
+                
+            }
+        }
+    } else {
+        console.log("Wrong email or password")
+    }
 }
 }
-
-
 
 console.table(accounts)
