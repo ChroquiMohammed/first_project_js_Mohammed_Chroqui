@@ -1,9 +1,10 @@
 class BankAccount {
-  constructor(nom, password, email , balance) {
+  constructor(nom, age , password, email , balance) {
     this.nom = nom;
     this.password = password;
     this.email = email
     this.balance = balance;
+    this.age = age
     this.transaction = [];
   }
   deposit(amount) {
@@ -43,25 +44,33 @@ class BankAccount {
     }
      name_check = check_capitalize.join("");
      console.log(name_check);
+     return name_check
      
   }
     static check_age(age_check){
-    age_check = age_check.trim()
-    while (age_check == "" || age_check.length != 2 || !/^[0-9]+$/.test(age_check)) {
-    age_check = prompt("Enter age with 2 numbers").trim()
+        age_check = age_check.trim()
+        while (age_check == "" || age_check.length != 2 || !/^[0-9]+$/.test(age_check)) {
+        age_check = +prompt("Enter age with 2 numbers").trim()
+    }
     return Number(age_check)
-}
   }
     static check_password(password_check){
     while (password_check.includes(" ") || password_check.length < 7 || !/[@#\-+*\/]/.test(password_check) || /[^A-Za-z0-9@#\-+*\/]/.test(password_check)) {
     password_check = prompt("Enter password")
-    return password_check
 }
+return password_check
   }
+  static check_email(email_check) {
+    
+  while (email_check.includes(" ") || email_check.replaceAll(" ", "").length < 10 || email_check.split("@").length != 2  ) {
+    email_check = prompt("Enter valid email")
+}
+return email_check.toLowerCase()
 
 
 
 
+}
   get_balance() {
     return this.balance;
   }
@@ -71,33 +80,36 @@ class BankAccount {
   get_info_about_owner() {
     console.log("Owner :" + this.owner + " , Balance : " + this.balance);
   }
+
+
 }
 
 accounts = [];
 while (true) {
-    user_Choice_Option = +prompt("Chose an Option Between Those :  [ 1 = Create account ] Or  [ 2 = Deposit Money] Or [ 3 = Withdraw] Or  [ 4 = Check Balance] Or [ 5 = Transaction History] Or [ 6 = List All Account] Or [0 = Exit] ");
+    user_Choice_Option = +prompt("Chose an Option Between Those :  [ 1 = Create account ] Or  [ 2 = Log In ] Or [ 3 = Withdraw] Or  [ 4 = Check Balance] Or [ 5 = Transaction History] Or [ 6 = List All Account] Or [0 = Exit] ");
   console.log("=======Welcome To Your Bank========");
   if (user_Choice_Option == 0) {
     console.log("Goodbye!");
     break;
   } else if (user_Choice_Option == 1) {
     nom = prompt("Enter Ur Name :")
-    BankAccount.check_name(nom)
-    age = +prompt("Enter Ur Age :")
-    BankAccount.check_age(age)
+    nom = BankAccount.check_name(nom)
+    age = prompt("Enter Ur Age :")
+    age = BankAccount.check_age(age)
+    email = prompt("Enter Your Email : ")
+    email = BankAccount.check_email(email)
     password = prompt("Enter An Password :")
-    BankAccount.check_password(password)
+    password =BankAccount.check_password(password)
     balance = prompt("Enter Ur Balance : ");
-    account = new BankAccount(nom, password, email , balance);
+    account = new BankAccount(nom, age, password, email , balance);
     accounts.push(account);
 
+}
+else if (user_Choice_Option == 2) {
 
-
-  } else if (user_Choice_Option == 2) {
-
-  }
+}
 }
 
 
 
-
+console.table(accounts)
